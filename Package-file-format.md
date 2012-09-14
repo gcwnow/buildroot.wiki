@@ -41,7 +41,7 @@ The meta-data is structured using the .desktop file format.
 * **Icon**: defines the name of the PNG that should be used for that application. The PNG file is first searched on the user local directory, then on the root of the package, then on the system directory.
 * **Exec**: the command to execute the program.
 * **Terminal**: tell the menu to launch the app in a framebuffer console if enabled.
-* **MimeType**: Semicolon-separated list of MIME types the emulator / application can open.
+* **MimeType**: Semicolon-separated list of MIME types the emulator / application can open. If no "MimeType" parameter is provided, the application is started without any file.
 
 ## Additional parameters
 * **X-OD-Emulated-Hardware**: lowercase name of the emulated console, eg. "snes". This may be useful to deduce the path to ROM files.
