@@ -1,7 +1,22 @@
 # Structure of the package
 ## Requirements
-* Has to be mountable
-* Must provide a good enough performance
+Base requirements:
+* Package installation must be possible without an internet connection to the device
+* Package installation should be quick and simple for end users
+* Developers must have a quick and easy way to test packages that are in development
+* Run-time performance must be good enough
+
+To satisfy the offline installation requirement:
+* A package must be easy to transfer: one file per package
+* A package must be self-contained: no inter-package dependencies
+
+To satisfy the end user installation requirement:
+* No unpack step necessary: package file has to be mountable
+
+To satisfy the development requirement:
+* A plain directory with the same structure as a mounted package should also be accepted by the launcher
+
+The run-time performance of a proposed solution should be benchmarked versus the performance of a plain directory. We can accept a small performance drop for the sake of convenience, but not a large drop.
 
 ## ZIP based file format
 ### Advantages:
