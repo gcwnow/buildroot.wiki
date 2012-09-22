@@ -21,12 +21,11 @@ The run-time performance of a proposed solution should be benchmarked versus the
 ## ZIP based file format
 ### Advantages:
 * Very easy to use; a lot of libraries already exist
-* Packages can be created on windows
+* Packages can be created with widely available tools
 * ZLIB based compression
 * Can be mounted with FUSE
 
 ### Drawbacks:
-* No "magic": packages will be recognized as ZIP
 * Unable to seek contained files
 
 ### Storage of meta-data:
@@ -43,11 +42,15 @@ The run-time performance of a proposed solution should be benchmarked versus the
 
 ### Drawbacks:
 * No existing library to read SquashFS images
-* Packages can only be created on Linux
-* No "magic": packages will be recognized as SquashFS images
+* Packages can only be created with dedicated tools
 
 ## Custom package format
 We could use a ZIP or SquashFS file with a header that contains a "magic" code as well as the meta-data for fast access. However, those images would not be mountable directly.
+
+# File type detection
+Windows doesn't look at file contents to determine the type, it looks only at the file name extension. So we can create our own type for Windows by just enforcing a naming convention. I'm not sure what OS X and graphical file managers on Linux/BSD use; I think a combination of file name extension and file contents.
+
+Note that the "magic" file type detection system can tell apart OpenDocument files from plain ZIP files. It seems to do so by looking for an uncompressed file named "mimetype" at the start of the archive. We could do the same trick if we pick ZIP files; it might be possible for SquashFS as well but I don't know what that format looks like inside.
 
 # The meta-data
 The meta-data is structured using the .desktop file format.
