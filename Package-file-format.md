@@ -60,6 +60,7 @@ The meta-data is structured using the .desktop file format.
 * **Exec**: the command to execute the program.
 * **Terminal**: tell the menu to launch the app in a framebuffer console if enabled.
 * **MimeType**: Semicolon-separated list of MIME types the emulator / application can open. If no "MimeType" parameter is provided, the application is started without any file.
+* **StartupNotify**: if enabled, the menu should notify the user that the app is being launched (ie. with a loading screen).
 
 ## Additional parameters
 * **X-OD-Emulated-Hardware**: lowercase name of the emulated console, eg. "snes". This may be useful to deduce the path to ROM files.
