@@ -1,6 +1,6 @@
 ## Building the toolchain and rootfs
 
-    git clone git@github.com:gcwnow/buildroot.git
+    git clone git://github.com/gcwnow/buildroot.git
     cd buildroot
     make gcw0_defconfig
     make 
