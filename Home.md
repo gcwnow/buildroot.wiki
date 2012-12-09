@@ -6,3 +6,5 @@
     make 
 
 When the build is done, you can find the toolchain under `output/host/usr/` and the rootfs as `output/images/rootfs.squashfs`.
+
+Disk space needed for build (December 2012): 400 MB in downloads (dl/), 5 GB in build results (output/).
