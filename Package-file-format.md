@@ -16,44 +16,35 @@ To satisfy the end user installation requirement:
 To satisfy the development requirement:
 * A plain directory with the same structure as a mounted package should also be accepted by the launcher
 
-The run-time performance of a proposed solution should be benchmarked versus the performance of a plain directory. We can accept a small performance drop for the sake of convenience, but not a large drop.
 
-## ZIP based file format
-### Advantages:
-* Very easy to use; a lot of libraries already exist
-* Packages can be created with widely available tools
-* ZLIB based compression
-* Can be mounted with FUSE
-
-### Drawbacks:
-* Unable to seek contained files
-
-### Storage of meta-data:
-1. The meta-data could be stored as a single file on the top directory of the ZIP file. However, in that case there is no quick way to retrieve the meta-data file out of a ZIP file without reading all filenames until found.
-2. The meta-data could be stored as plain text in the comment section of the ZIP file. That permits a very fast access to the meta-data, but is not very standard.
-
-## SquashFS based format
-### Advantages:
+## OPK file format
+### Is a SquashFS filesystem image:
 * Designed for ROM images
 * ZLIB and LZO compression
 * Can be mounted without FUSE
 * Very good performance
 * Possible to seek in contained files
 
-### Drawbacks:
-* No existing library to read SquashFS images
-* Packages can only be created with dedicated tools
+### Is not OpenPandora's PND:
+* The mountpoint is not writable
+* User data should go to $HOME
+* Additional game data should go to local/usr/games
 
-## Custom package format
-We could use a ZIP or SquashFS file with a header that contains a "magic" code as well as the meta-data for fast access. However, those images would not be mountable directly.
+### Is cross-platform:
+* Mountable on all Linux systems
+* Provides different binaries for different platforms, if needed
 
-# File type detection
-Windows doesn't look at file contents to determine the type, it looks only at the file name extension. So we can create our own type for Windows by just enforcing a naming convention. I'm not sure what OS X and graphical file managers on Linux/BSD use; I think a combination of file name extension and file contents.
+### Has tools:
+* [libopk](https://github.com/gcwnow/libopk/) to read meta-data of OPK files
+* [OpenPackageCreator](https://docs.google.com/folder/d/0B9EgGumkJaabSE9TaEdFbVVBSlU/edit?pli=1&docId=0B-JDsucVcM2dc3dHNk1jSzcxRkE) to easily create OPKs from Windows or Linux (through Mono).
 
-Note that the "magic" file type detection system can tell apart OpenDocument files from plain ZIP files. It seems to do so by looking for an uncompressed file named "mimetype" at the start of the archive. We could do the same trick if we pick ZIP files; it might be possible for SquashFS as well but I don't know what that format looks like inside.
+## The meta-data
+### The meta-data files:
+One or more meta-data files per platform, generally named default.xxx.desktop, where xxx is the platform.
 
-# The meta-data
-The meta-data is structured using the .desktop file format.
+e.g.: default.gcw0.desktop, default.a320.desktop, quake1.gcw0.desktop, quake2.gcw0.desktop
+
+### Uses the .desktop file format:
 * **Name**: the title of the app on the menu.
 * **Category**: the app will be displayed on the selected category of the menu. Must be terminated by a semicolon.
 * **Icon**: defines the name of the PNG that should be used for that application. The PNG file is first searched on the user local directory, then on the root of the package, then on the system directory. Do not append the .png extension here, it is implied.
