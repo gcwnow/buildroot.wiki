@@ -48,9 +48,14 @@ More than one meta-data file for one given platform will give multiple links on 
 
 ### Uses the .desktop file format:
 * **Name**: the title of the app on the menu.
-* **Category**: the app will be displayed on the selected category of the menu. Must be terminated by a semicolon.
+* **Comment**: a short description of the app.
+* **Categories**: Semicolon-separated list of categories of the menu in which the app will be displayed. Must be terminated by a semicolon.
 * **Icon**: defines the name of the PNG that should be used for that application. The PNG file is first searched on the user local directory, then on the root of the package, then on the system directory. Do not append the .png extension here, it is implied.
 * **Exec**: the command to execute the program. If the program requires a file, use the token '%f'.
 * **Terminal**: tell the menu to launch the app in a framebuffer console if enabled.
 * **MimeType**: Semicolon-separated list of MIME types the emulator / application can open. If no "MimeType" parameter is provided, the application is started without any file. Must be terminated by a semicolon.
 * **StartupNotify**: if enabled, the menu should notify the user that the app is being launched (ie. with a loading screen). Enabled by default.
+
+Non-standard extensions:
+* **X-OD-Manual**: Name of a text file that will be used as the manual of the app by the launcher.
+* **X-OD-Daemon**: If enabled, the app will be launched in the background.
