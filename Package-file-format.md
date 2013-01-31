@@ -55,13 +55,9 @@ Note that the "magic" file type detection system can tell apart OpenDocument fil
 # The meta-data
 The meta-data is structured using the .desktop file format.
 * **Name**: the title of the app on the menu.
-* **Category**: the app will be displayed on the selected category of the menu.
-* **Icon**: defines the name of the PNG that should be used for that application. The PNG file is first searched on the user local directory, then on the root of the package, then on the system directory.
-* **Exec**: the command to execute the program.
+* **Category**: the app will be displayed on the selected category of the menu. Must be terminated by a semicolon.
+* **Icon**: defines the name of the PNG that should be used for that application. The PNG file is first searched on the user local directory, then on the root of the package, then on the system directory. Do not append the .png extension here, it is implied.
+* **Exec**: the command to execute the program. If the program requires a file, use the token '%f'.
 * **Terminal**: tell the menu to launch the app in a framebuffer console if enabled.
-* **MimeType**: Semicolon-separated list of MIME types the emulator / application can open. If no "MimeType" parameter is provided, the application is started without any file.
-* **StartupNotify**: if enabled, the menu should notify the user that the app is being launched (ie. with a loading screen).
-
-## Additional parameters
-* **X-OD-Emulated-Hardware**: lowercase name of the emulated console, eg. "snes". This may be useful to deduce the path to ROM files.
-* **X-OD-Use-FPU**: can be used to know if the app will run on A320. Also, this can allow us to power down the FPU at runtime if not needed.
+* **MimeType**: Semicolon-separated list of MIME types the emulator / application can open. If no "MimeType" parameter is provided, the application is started without any file. Must be terminated by a semicolon.
+* **StartupNotify**: if enabled, the menu should notify the user that the app is being launched (ie. with a loading screen). Enabled by default.
