@@ -41,8 +41,10 @@ To satisfy the development requirement:
 ## The meta-data
 ### The meta-data files:
 One or more meta-data files per platform, generally named default.xxx.desktop, where xxx is the platform.
+* e.g.: default.gcw0.desktop, default.a320.desktop
 
-e.g.: default.gcw0.desktop, default.a320.desktop, quake1.gcw0.desktop, quake2.gcw0.desktop
+More than one meta-data file for one given platform will give multiple links on the launcher.
+* e.g.: quake1.gcw0.desktop, quake2.gcw0.desktop
 
 ### Uses the .desktop file format:
 * **Name**: the title of the app on the menu.
