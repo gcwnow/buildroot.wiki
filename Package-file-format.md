@@ -47,6 +47,7 @@ More than one meta-data file for one given platform will give multiple links on 
 * e.g.: quake1.gcw0.desktop, quake2.gcw0.desktop
 
 ### Uses the .desktop file format:
+* **Type**: always set this to "Application".
 * **Name**: the title of the app on the menu.
 * **Comment**: a short description of the app.
 * **Categories**: Semicolon-separated list of categories of the menu in which the app will be displayed. Must be terminated by a semicolon.
@@ -54,7 +55,6 @@ More than one meta-data file for one given platform will give multiple links on 
 * **Exec**: the command to execute the program. If the program requires a file, use the token '%f'.
 * **Terminal**: tell the menu to launch the app in a framebuffer console if enabled.
 * **MimeType**: Semicolon-separated list of MIME types the emulator / application can open. If no "MimeType" parameter is provided, the application is started without any file. Must be terminated by a semicolon.
-* **StartupNotify**: if enabled, the menu should notify the user that the app is being launched (ie. with a loading screen). Enabled by default.
 
 Non-standard extensions:
 * **X-OD-Manual**: Name of a text file that will be used as the manual of the app by the launcher.
