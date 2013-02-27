@@ -4,7 +4,7 @@ Buildroot will check if any required packages are missing. To install them all a
 
 ### Debian
 
-    apt-get install bison flex gettext texinfo wget cpio python unzip mercurial subversion 
+    apt-get install bison flex gettext texinfo wget cpio python unzip mercurial subversion libncurses5-dev
 
 ## Building the toolchain and rootfs
 
