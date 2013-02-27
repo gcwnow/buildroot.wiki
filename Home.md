@@ -1,3 +1,11 @@
+## Required software
+
+Buildroot will check if any required packages are missing. To install them all at once:
+
+### Debian
+
+    apt-get install bison flex gettext texinfo wget cpio python unzip mercurial subversion 
+
 ## Building the toolchain and rootfs
 
     git clone git://github.com/gcwnow/buildroot.git
