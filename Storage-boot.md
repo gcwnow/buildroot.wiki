@@ -1,0 +1,31 @@
+Internal flash layout:
+
+
+start | size | description
+----|------|----
+0 | 512  | Master boot record.
+512 | 512 | Master boot record (reserve copy)
+1024 | 7k  | UBIboot
+8k | 7k  | UBIboot reserve copy
+16k | 16M - 16k | Partition 1 (Kernel, fat)
+16M | the rest | Partition 2 (Data, ext4)
+
+Partition 1 contains FAT, with the vmlinuz.bin file on it.
+
+Partition 2 contains the root filesystem image (rootfs.bin), and is also used as a non-volatile storage.
+
+The MBR contains the partition table and instructions to jump to the UBIboot code.
+
+UBIboot loads vmlinuz.bin form partition 1.
+
+The kernel is build with initrd, containing [mininit](https://github.com/gcwnow/mininit).
+
+Mininit:
+- Mounts Partiton 2 on /boot
+- Checks for an updated rootfs in /boot/update_r.bin, cooies it to rootfs.bin if present.
+- Sets up loop0 with rootfs.bin
+- Mounts rootfs on /root
+- Remounts /boot to /root/boot
+- chroots into /root, starts init.
+
+This way, we end up with a read-only root and read-write /boot/.
