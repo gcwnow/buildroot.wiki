@@ -22,10 +22,20 @@ The kernel is build with initrd, containing [mininit](https://github.com/gcwnow/
 
 Mininit:
 - Mounts Partiton 2 on /boot
-- Checks for an updated rootfs in /boot/update_r.bin, cooies it to rootfs.bin if present.
+- Checks for an updated rootfs in /boot/update_r.bin, copies it to rootfs.bin if present.
 - Sets up loop0 with rootfs.bin
 - Mounts rootfs on /root
 - Remounts /boot to /root/boot
 - chroots into /root, starts init.
 
 This way, we end up with a read-only root and read-write /boot/.
+
+Init:
+- Mounts a tmpfs on /var, creating the cache lib lock log run spool tmp directories.
+- Runs init scripts in /etc/init.d and /boot/local/etc/init.d.
+
+Prominent init scripts:
+- /etc/S10swap.sh - Set up swap, by default compressed ram swap is used.
+- /etc/S15localfsinit.sh
+   - Creates directories in /boot/local: bin etc home/apps lib sbin share
+   - Copies passwd and group from /etc/ to /boot/local/etc if not present.
