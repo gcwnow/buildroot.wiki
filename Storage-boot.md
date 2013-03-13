@@ -22,7 +22,7 @@ The kernel is build with initrd, containing [mininit](https://github.com/gcwnow/
 
 Mininit:
 - Mounts Partiton 2 on /boot
-- Checks for an updated rootfs in /boot/update_r.bin, copies it to rootfs.bin if present.
+- Checks for an updated rootfs in /boot/update_r.bin, moves it to rootfs.bin if present.
 - Sets up loop0 with rootfs.bin
 - Mounts rootfs on /root
 - Remounts /boot to /root/boot
