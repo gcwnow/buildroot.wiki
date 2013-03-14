@@ -1,4 +1,3 @@
-
 Since /etc/ is not writeable, we use /boot/local/etc/passwd to store paswords. passwd(1) from busybox and the getpw* family of functions from uClibc have been modified to use local/etc, with a fallback to /etc/ in case the file is missing.
 
 Login services:
