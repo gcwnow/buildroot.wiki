@@ -1,5 +1,5 @@
-Internal flash layout:
 
+### Internal SD layout ###
 
 start | size | description
 ----|------|----
@@ -13,6 +13,8 @@ start | size | description
 Partition 1 contains FAT, with the vmlinuz.bin file on it.
 
 Partition 2 contains the root filesystem image (rootfs.bin), and is also used as a non-volatile storage.
+
+### Boot process ###
 
 The MBR contains the partition table and instructions to jump to the UBIboot code.
 
@@ -40,3 +42,5 @@ Prominent init scripts:
    - Creates directories in /boot/local: bin etc home/apps lib sbin share
    - Copies passwd and group from /etc/ to /boot/local/etc if not present.
 - /boot/local/etc/init.d/S00resize - Resize the data partition to span the SD card. Self-removes after the first run.
+
+### /boot Filesystem layout ###
