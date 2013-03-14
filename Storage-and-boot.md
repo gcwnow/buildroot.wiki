@@ -35,7 +35,8 @@ Init:
 - Runs init scripts in /etc/init.d and /boot/local/etc/init.d.
 
 Prominent init scripts:
-- /etc/S10swap.sh - Set up swap, by default compressed ram swap is used.
-- /etc/S15localfsinit.sh
+- /etc/init.d/S10swap.sh - Set up swap, by default compressed ram swap is used.
+- /etc/init.d/S15localfsinit.sh
    - Creates directories in /boot/local: bin etc home/apps lib sbin share
    - Copies passwd and group from /etc/ to /boot/local/etc if not present.
+- /boot/local/etc/init.d/S00resize - Resize the data partition to span the SD card. Self-removes after the first run.
