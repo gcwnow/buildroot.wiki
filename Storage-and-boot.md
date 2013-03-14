@@ -4,10 +4,10 @@ Internal flash layout:
 start | size | description
 ----|------|----
 0 | 512  | Master boot record.
-512 | 512 | Master boot record (reserve copy)
-1024 | 7k  | UBIboot
-8k | 7k  | UBIboot reserve copy
-16k | 16M - 16k | Partition 1 (Kernel, fat)
+512 | 7.5k  | UBIboot
+8K | 512 | Master boot record (reserve copy)
+8.5k | 7.5k  | UBIboot (reserve copy)
+16k | 16M - 16k | Partition 1 (Kernel, FAT)
 16M | the rest | Partition 2 (Data, ext4)
 
 Partition 1 contains FAT, with the vmlinuz.bin file on it.
