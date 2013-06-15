@@ -22,6 +22,6 @@ Disk space needed for build (December 2012): 400 MB in downloads (`dl/`), 5 GB i
 Rename the rootfs as "update_r.bin" and copy it to the root of the data partition of GCW0. 
 The exact location to place the rootfs:
 
-    /media/mmcblk0p2/update_r.bin
+    /media/data/update_r.bin
 
 Then reboot the GCW0.
