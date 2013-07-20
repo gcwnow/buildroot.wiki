@@ -35,13 +35,16 @@ To satisfy the development requirement:
 * Provides different binaries for different platforms, if needed
 
 ### Has tools:
-* [libopk](https://github.com/gcwnow/libopk/) to read meta-data of OPK files
+* [libopk](https://github.com/gcwnow/libopk/) to read meta-data of OPK files. Python bindings are available.
 * [OpenPackageCreator](https://docs.google.com/folder/d/0B9EgGumkJaabSE9TaEdFbVVBSlU/edit?pli=1&docId=0B-JDsucVcM2dc3dHNk1jSzcxRkE) to easily create OPKs from Windows or Linux (through Mono).
 
 ## The meta-data
 ### The meta-data files:
 One or more meta-data files per platform, generally named default.xxx.desktop, where xxx is the platform.
 * e.g.: default.gcw0.desktop, default.a320.desktop
+
+The platform name can be "all": in this case, the meta-data will correspond to all platforms. It is useful when packing scripts (shell/python...), or when the executable is built into the root filesystem.
+* e.g.: default.all.desktop
 
 More than one meta-data file for one given platform will give multiple links on the launcher.
 * e.g.: quake1.gcw0.desktop, quake2.gcw0.desktop
