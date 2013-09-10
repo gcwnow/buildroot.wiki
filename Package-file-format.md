@@ -61,4 +61,3 @@ More than one meta-data file for one given platform will give multiple links on 
 
 Non-standard extensions:
 * **X-OD-Manual**: Name of a text file that will be used as the manual of the app by the launcher.
-* **X-OD-Daemon**: If enabled, the app will be launched in the background.
