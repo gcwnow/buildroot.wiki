@@ -17,6 +17,8 @@ When the build is done, you can find the toolchain under `output/host/usr/` and 
 
 Disk space needed for build (December 2012): 400 MB in downloads (`dl/`), 5 GB in build results (`output/`).
 
+It has been reported that building in a directory path containing spaces will fail, so please avoid spaces in directory names.
+
 ## Updating the rootfs on your GCW0
 
 Rename the rootfs as "update_r.bin" and copy it to the root of the data partition of GCW0. 
