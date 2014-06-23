@@ -1,10 +1,14 @@
 ## Required software
 
-Buildroot will check if any required packages are missing. To install them all at once:
+Buildroot will check if any required packages are missing. 
+
+Note that we include luajit in the rootfs and the luajit build requires a 32-bit host compiler to be installed, including 32-bit libc development files. I don't know what kind of trickery they're doing, but that's the way it is (mid-2014).
 
 ### Debian
 
-    apt-get install bison flex gettext texinfo wget cpio python unzip mercurial subversion libncurses5-dev
+To install all dependencies at once:
+
+    apt-get install bison flex gettext texinfo wget cpio python unzip mercurial subversion libncurses5-dev libc6-dev-i386
 
 ## Building the toolchain and rootfs
 
