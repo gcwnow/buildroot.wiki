@@ -25,9 +25,11 @@ It has been reported that building in a directory path containing spaces will fa
 
 ## Updating the rootfs on your GCW0
 
-Rename the rootfs as "update_r.bin" and copy it to the root of the data partition of GCW0. 
+First, make sure the system partition is mounted on your Zero. See the [kernel wiki](https://github.com/gcwnow/linux/wiki#installing-the-kernel) for instructions.
+
+Rename the rootfs as "update_r.bin" and copy it to the root of the system partition of the GCW0. 
 The exact location to place the rootfs:
 
-    /media/data/update_r.bin
+    /media/system/update_r.bin
 
 Then reboot the GCW0.
