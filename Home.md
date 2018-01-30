@@ -8,7 +8,7 @@ Note that we include luajit in the rootfs and the luajit build requires a 32-bit
 
 To install all dependencies at once:
 
-    apt-get install bison flex gettext texinfo wget cpio python unzip mercurial subversion libncurses5-dev libc6-dev-i386
+    apt-get install bzr bison flex gettext texinfo wget cpio python unzip mercurial subversion libncurses5-dev libc6-dev-i386
 
 ## Building the toolchain and rootfs
 
